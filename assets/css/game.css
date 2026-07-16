@@ -1,0 +1,455 @@
+/* ============================================
+   DIE TRYING - Game Screen Styles
+   ============================================ */
+
+#game-screen {
+    position: relative;
+    display: grid;
+    grid-template-areas:
+        ". top ."
+        "left center right"
+        ". bottom .";
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 100%);
+}
+
+#game-screen.hidden {
+    display: none;
+}
+
+/* ============================================
+   THREE.JS CONTAINER
+   ============================================ */
+
+#three-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#three-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ============================================
+   PLAYER PANELS
+   ============================================ */
+
+.player-panel {
+    position: absolute;
+    z-index: 10;
+    padding: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.player-panel.bottom {
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.player-panel.top {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.player-panel.left {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: left;
+}
+
+.player-panel.right {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: right;
+}
+
+.player-info {
+    background: rgba(20, 20, 31, 0.85);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    min-width: 120px;
+    backdrop-filter: blur(4px);
+}
+
+.player-panel.left .player-info,
+.player-panel.right .player-info {
+    min-width: 100px;
+}
+
+.player-avatar {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.player-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.player-lives {
+    font-size: 1rem;
+    letter-spacing: 2px;
+}
+
+.player-cards-count {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.player-status {
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    min-height: 1em;
+}
+
+/* Active Player Highlight */
+.player-highlight {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+.player-highlight.active {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4), inset 0 0 15px rgba(255, 215, 0, 0.1);
+    animation: pulse-highlight 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-highlight {
+    0%, 100% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.4), inset 0 0 15px rgba(255, 215, 0, 0.1); }
+    50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.6), inset 0 0 25px rgba(255, 215, 0, 0.2); }
+}
+
+/* Dead player styling */
+.player-panel.dead .player-info {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+.player-panel.dead .player-avatar {
+    filter: grayscale(1);
+}
+
+/* ============================================
+   CENTER INFO
+   ============================================ */
+
+#center-info {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+#center-info button,
+#center-info .target-btn {
+    pointer-events: auto;
+}
+
+#cylinder-info {
+    background: rgba(20, 20, 31, 0.85);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+#chamber-display {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+}
+
+#lives-display {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-red);
+}
+
+#cylinder-info .label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#turn-info {
+    background: rgba(20, 20, 31, 0.85);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.4rem 1rem;
+    backdrop-filter: blur(4px);
+}
+
+#turn-phase {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+
+#action-buttons {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+#action-buttons.hidden {
+    display: none;
+}
+
+.action-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: var(--font-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid var(--border-color);
+    background: rgba(20, 20, 31, 0.9);
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+}
+
+.action-btn:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    background: rgba(255, 215, 0, 0.15);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn.danger {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+.action-btn.danger:hover {
+    background: rgba(255, 51, 51, 0.2);
+    box-shadow: 0 0 15px rgba(255, 51, 51, 0.3);
+}
+
+/* ============================================
+   OPPONENT SELECT
+   ============================================ */
+
+#opponent-select {
+    background: rgba(20, 20, 31, 0.95);
+    border: 2px solid var(--accent-gold);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+#opponent-select.hidden {
+    display: none;
+}
+
+#opponent-select p {
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.3rem;
+}
+
+.target-btn {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.85rem;
+    font-family: var(--font-main);
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 4px;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.target-btn:hover {
+    border-color: var(--accent-gold);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.target-btn.cancel {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+.target-btn.cancel:hover {
+    background: rgba(255, 51, 51, 0.1);
+}
+
+/* ============================================
+   CARD HAND
+   ============================================ */
+
+#card-hand {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    justify-content: center;
+    pointer-events: none;
+}
+
+#card-hand .card {
+    pointer-events: auto;
+}
+
+.game-card {
+    width: 80px;
+    height: 120px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0.3rem;
+    position: relative;
+}
+
+.game-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+
+.game-card:active {
+    transform: translateY(-10px) scale(0.95);
+}
+
+.game-card .card-emoji {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.game-card .card-name {
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.game-card .card-desc {
+    font-size: 0.45rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 0.2rem;
+    line-height: 1.1;
+}
+
+.game-card.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.game-card.selected {
+    border-color: var(--accent-gold);
+    transform: translateY(-20px);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+}
+
+/* Card type colors */
+.game-card.type-life { border-color: var(--accent-red); }
+.game-card.type-heal { border-color: var(--accent-green); }
+.game-card.type-shield { border-color: var(--accent-blue); }
+.game-card.type-sabotage { border-color: var(--accent-purple); }
+.game-card.type-info { border-color: var(--accent-gold); }
+.game-card.type-swap { border-color: #ff8800; }
+
+/* ============================================
+   CARD TARGET SELECT MODAL
+   ============================================ */
+
+#card-target-select .modal-content {
+    min-width: 300px;
+}
+
+#card-target-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+#card-target-options .target-btn {
+    text-align: center;
+}
+
+/* ============================================
+   GAME OVER
+   ============================================ */
+
+#gameover-title {
+    font-size: 2.5rem;
+    color: var(--accent-red);
+    text-shadow: 0 0 20px rgba(255, 51, 51, 0.5);
+}
+
+#gameover-message {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}

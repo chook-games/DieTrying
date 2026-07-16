@@ -1,0 +1,304 @@
+/* ============================================
+   DIE TRYING - Responsive Styles
+   ============================================ */
+
+/* ============================================
+   TABLET / SMALL DESKTOP
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .game-title {
+        font-size: 3rem;
+    }
+
+    .menu-btn {
+        min-width: 240px;
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .player-info {
+        min-width: 100px;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .player-avatar {
+        font-size: 1.4rem;
+    }
+
+    .player-name {
+        font-size: 0.75rem;
+    }
+
+    .player-lives {
+        font-size: 0.85rem;
+    }
+
+    .game-card {
+        width: 70px;
+        height: 105px;
+    }
+
+    .game-card .card-emoji {
+        font-size: 1.5rem;
+    }
+
+    .game-card .card-name {
+        font-size: 0.5rem;
+    }
+
+    #cylinder-info {
+        padding: 0.4rem 0.8rem;
+    }
+
+    #chamber-display,
+    #lives-display {
+        font-size: 1.1rem;
+    }
+
+    .action-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ============================================
+   MOBILE LANDSCAPE
+   ============================================ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+    /* Compact layout for mobile landscape */
+    
+    .game-title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .menu-btn {
+        min-width: 200px;
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+
+    .menu-container {
+        padding: 1rem;
+    }
+
+    /* Player panels - more compact */
+    .player-panel {
+        padding: 0.3rem;
+    }
+
+    .player-panel.bottom {
+        bottom: 60px;
+    }
+
+    .player-info {
+        min-width: 80px;
+        padding: 0.3rem 0.6rem;
+        gap: 0.1rem;
+    }
+
+    .player-avatar {
+        font-size: 1.2rem;
+    }
+
+    .player-name {
+        font-size: 0.65rem;
+    }
+
+    .player-lives {
+        font-size: 0.75rem;
+    }
+
+    .player-cards-count {
+        font-size: 0.65rem;
+    }
+
+    .player-status {
+        font-size: 0.6rem;
+    }
+
+    /* Center info - compact */
+    #cylinder-info {
+        padding: 0.3rem 0.6rem;
+        gap: 0.5rem;
+    }
+
+    #chamber-display,
+    #lives-display {
+        font-size: 0.9rem;
+    }
+
+    #cylinder-info .label {
+        font-size: 0.55rem;
+    }
+
+    #turn-info {
+        padding: 0.2rem 0.6rem;
+    }
+
+    #turn-phase {
+        font-size: 0.7rem;
+    }
+
+    /* Action buttons - smaller */
+    .action-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.7rem;
+    }
+
+    #action-buttons {
+        gap: 0.5rem;
+    }
+
+    /* Cards - smaller */
+    #card-hand {
+        bottom: 5px;
+        gap: 0.3rem;
+        padding: 0.3rem;
+    }
+
+    .game-card {
+        width: 55px;
+        height: 82px;
+        padding: 0.2rem;
+    }
+
+    .game-card .card-emoji {
+        font-size: 1.2rem;
+        margin-bottom: 0.1rem;
+    }
+
+    .game-card .card-name {
+        font-size: 0.45rem;
+    }
+
+    .game-card .card-desc {
+        font-size: 0.4rem;
+        margin-top: 0.1rem;
+    }
+
+    /* Opponent select - compact */
+    #opponent-select {
+        padding: 0.6rem;
+    }
+
+    .target-btn {
+        padding: 0.3rem 1rem;
+        font-size: 0.7rem;
+    }
+
+    /* Modals - compact */
+    .modal-content {
+        padding: 1rem;
+        min-width: 260px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .rules-text p {
+        font-size: 0.75rem;
+        margin-bottom: 0.4rem;
+    }
+
+    /* Notification */
+    #notification {
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+    }
+}
+
+/* ============================================
+   VERY SMALL SCREENS
+   ============================================ */
+
+@media (max-width: 480px) and (orientation: portrait) {
+    /* Portrait mode hint */
+    #game-screen .rotate-hint {
+        display: flex;
+    }
+}
+
+/* ============================================
+   TOUCH DEVICE OPTIMIZATIONS
+   ============================================ */
+
+@media (hover: none) and (pointer: coarse) {
+    .game-card:hover {
+        transform: none;
+    }
+
+    .game-card:active {
+        transform: translateY(-10px);
+    }
+
+    .action-btn:hover,
+    .menu-btn:hover {
+        transform: none;
+    }
+
+    .action-btn:active,
+    .menu-btn:active {
+        transform: scale(0.95);
+    }
+
+    /* Larger touch targets */
+    .target-btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .action-btn {
+        padding: 0.8rem 1.2rem;
+    }
+}
+
+/* ============================================
+   LANDSCAPE ORIENTATION HINT
+   ============================================ */
+
+#rotate-hint {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+}
+
+#rotate-hint .icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: rotate-phone 2s ease-in-out infinite;
+}
+
+#rotate-hint p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+@keyframes rotate-phone {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(90deg); }
+}
+
+@media (orientation: portrait) and (max-width: 768px) {
+    #rotate-hint {
+        display: flex;
+    }
+}

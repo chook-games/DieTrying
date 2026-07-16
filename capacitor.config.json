@@ -1,0 +1,21 @@
+{
+  "appId": "com.dietrying.game",
+  "appName": "Die Trying",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "overrideUserAgent": "DieTrying-Android"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#0a0a0f",
+      "androidSplashResourceName": "splash"
+    }
+  }
+}

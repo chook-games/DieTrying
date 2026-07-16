@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Die Trying</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/game.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="menu-container">
+            <h1 class="game-title">DIE TRYING</h1>
+            <p class="subtitle">To win, you must lose it all.</p>
+            <div class="menu-buttons">
+                <button class="menu-btn primary" onclick="startGame()">PLAY (FFA vs AI)</button>
+                <button class="menu-btn" onclick="showSettings()">SETTINGS</button>
+                <button class="menu-btn" onclick="showHowToPlay()">HOW TO PLAY</button>
+            </div>
+            <div class="version">v0.1.0</div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>SETTINGS</h2>
+            <div class="setting-row">
+                <label>Master Volume</label>
+                <input type="range" min="0" max="100" value="80" id="master-volume">
+            </div>
+            <div class="setting-row">
+                <label>AI Difficulty</label>
+                <select id="ai-difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+            <div class="setting-row">
+                <label>Fast Animations</label>
+                <input type="checkbox" id="fast-animations">
+            </div>
+            <button class="menu-btn" onclick="closeSettings()">BACK</button>
+        </div>
+    </div>
+
+    <!-- How To Play Modal -->
+    <div id="howtoplay-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>HOW TO PLAY</h2>
+            <div class="rules-text">
+                <p><strong>THE REVERSE HOOK:</strong> To win, you must be the FIRST player to lose all 3 lives.</p>
+                <p><strong>YOUR TURN:</strong> Draw a card, play 0-1 cards, then shoot.</p>
+                <p><strong>SHOOT SELF:</strong> Live = lose 1 life (good!). Blank = nothing.</p>
+                <p><strong>SHOOT OPPONENT:</strong> Live = they lose life (bad!). Blank = COMBO! Must shoot self immediately.</p>
+                <p><strong>CARDS:</strong> Heal enemies, shield them, jam guns, skip turns, and more!</p>
+                <p><strong>CYLINDER:</strong> 8 chambers, 1-4 live bullets. Resets when all lives are fired.</p>
+            </div>
+            <button class="menu-btn" onclick="closeHowToPlay()">BACK</button>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameover-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="gameover-title">GAME OVER</h2>
+            <p id="gameover-message"></p>
+            <button class="menu-btn primary" onclick="startGame()">PLAY AGAIN</button>
+            <button class="menu-btn" onclick="backToMenu()">MAIN MENU</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+        <!-- Three.js Canvas Container -->
+        <div id="three-container"></div>
+        
+        <!-- Player Panels (HTML overlay) -->
+        <div id="player-p1" class="player-panel bottom">
+            <div class="player-info">
+                <div class="player-avatar" id="avatar-p1">😈</div>
+                <div class="player-name" id="name-p1">You</div>
+                <div class="player-lives" id="lives-p1">❤️❤️❤️</div>
+                <div class="player-cards-count" id="cards-p1">🃏 0</div>
+                <div class="player-status" id="status-p1"></div>
+            </div>
+            <div class="player-highlight" id="highlight-p1"></div>
+        </div>
+
+        <div id="player-p2" class="player-panel left">
+            <div class="player-info">
+                <div class="player-avatar" id="avatar-p2">🤖</div>
+                <div class="player-name" id="name-p2">AI Bot 1</div>
+                <div class="player-lives" id="lives-p2">❤️❤️❤️</div>
+                <div class="player-cards-count" id="cards-p2">🃏 0</div>
+                <div class="player-status" id="status-p2"></div>
+            </div>
+            <div class="player-highlight" id="highlight-p2"></div>
+        </div>
+
+        <div id="player-p3" class="player-panel top">
+            <div class="player-info">
+                <div class="player-avatar" id="avatar-p3">🤖</div>
+                <div class="player-name" id="name-p3">AI Bot 2</div>
+                <div class="player-lives" id="lives-p3">❤️❤️❤️</div>
+                <div class="player-cards-count" id="cards-p3">🃏 0</div>
+                <div class="player-status" id="status-p3"></div>
+            </div>
+            <div class="player-highlight" id="highlight-p3"></div>
+        </div>
+
+        <div id="player-p4" class="player-panel right">
+            <div class="player-info">
+                <div class="player-avatar" id="avatar-p4">🤖</div>
+                <div class="player-name" id="name-p4">AI Bot 3</div>
+                <div class="player-lives" id="lives-p4">❤️❤️❤️</div>
+                <div class="player-cards-count" id="cards-p4">🃏 0</div>
+                <div class="player-status" id="status-p4"></div>
+            </div>
+            <div class="player-highlight" id="highlight-p4"></div>
+        </div>
+
+        <!-- Center Info Overlay -->
+        <div id="center-info">
+            <div id="cylinder-info">
+                <span id="chamber-display">8/8</span>
+                <span class="label">chambers</span>
+                <span id="lives-display">⚡ 0</span>
+                <span class="label">live left</span>
+            </div>
+            <div id="turn-info">
+                <span id="turn-phase">Waiting...</span>
+            </div>
+            <div id="action-buttons" class="hidden">
+                <button id="btn-shoot-self" class="action-btn danger" onclick="gameManager.shootSelf()">🔫 SHOOT SELF</button>
+                <button id="btn-shoot-opponent" class="action-btn" onclick="showOpponentSelect()">🎯 SHOOT OPPONENT</button>
+            </div>
+            <div id="opponent-select" class="hidden">
+                <p>Select target:</p>
+                <button class="target-btn" onclick="gameManager.shootOpponent(1)">🤖 AI Bot 1</button>
+                <button class="target-btn" onclick="gameManager.shootOpponent(2)">🤖 AI Bot 2</button>
+                <button class="target-btn" onclick="gameManager.shootOpponent(3)">🤖 AI Bot 3</button>
+                <button class="target-btn cancel" onclick="cancelOpponentSelect()">✖</button>
+            </div>
+        </div>
+
+        <!-- Card Hand (P1 only) -->
+        <div id="card-hand">
+            <!-- Cards rendered dynamically -->
+        </div>
+
+        <!-- Card Target Select -->
+        <div id="card-target-select" class="modal hidden">
+            <div class="modal-content">
+                <h2>Select target for <span id="card-target-name"></span></h2>
+                <div id="card-target-options"></div>
+                <button class="menu-btn" onclick="cancelCardTarget()">CANCEL</button>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="notification" class="hidden"></div>
+    </div>
+
+    <!-- Rotate Hint (shown on portrait mobile) -->
+    <div id="rotate-hint">
+        <div class="icon">📱</div>
+        <p>Please rotate your device to landscape mode for the best experience.</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="lib/three.min.js"></script>
+    <script src="assets/js/core/Constants.js"></script>
+    <script src="assets/js/core/EventBus.js"></script>
+    <script src="assets/js/models/Player.js"></script>
+    <script src="assets/js/models/Card.js"></script>
+    <script src="assets/js/models/GunCylinder.js"></script>
+    <script src="assets/js/models/GameState.js"></script>
+    <script src="assets/js/systems/CardSystem.js"></script>
+    <script src="assets/js/systems/CombatSystem.js"></script>
+    <script src="assets/js/systems/TurnManager.js"></script>
+    <script src="assets/js/systems/WinCondition.js"></script>
+    <script src="assets/js/core/GameManager.js"></script>
+    <script src="assets/js/ai/AIController.js"></script>
+    <script src="assets/js/three/InitScene.js"></script>
+    <script src="assets/js/three/GunModel.js"></script>
+    <script src="assets/js/ui/GameUI.js"></script>
+    <script src="assets/js/ui/CardHandUI.js"></script>
+    <script src="assets/js/ui/ModalUI.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

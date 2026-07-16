@@ -1,0 +1,13 @@
+{
+  "name": "die-trying",
+  "version": "0.1.0",
+  "description": "A dark tactical turn-based card & roulette game. To win, you must be the first to lose all your lives.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "build": "echo 'No build step yet'"
+  },
+  "keywords": ["game", "roulette", "cards", "multiplayer", "tactical"],
+  "author": "",
+  "license": "MIT"
+}
